@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Inter";
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-[#e5e7eb] antialiased overflow-hidden selection:bg-cyan-500/30;
+  }
+}
+
+@layer utilities {
+  .neon-cyan {
+    @apply text-[#22d3ee];
+    text-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+  }
+  .neon-border-cyan {
+    border: 1px solid #22d3ee;
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+  }
+  .neon-pink {
+    @apply text-[#f472b6];
+    text-shadow: 0 0 8px rgba(244, 114, 182, 0.6);
+  }
+  .neon-border-pink {
+    border: 1px solid #f472b6;
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.3);
+  }
+  .panel {
+    @apply bg-[#111827]/80 border border-[#374151] rounded-xl backdrop-blur-sm shadow-xl;
+  }
+  .control-btn {
+    @apply bg-[#1f2937] border border-[#374151] text-white p-2 rounded-lg cursor-pointer flex items-center justify-center transition-all duration-200 hover:bg-[#374151] hover:border-[#9ca3af];
+  }
+  .track-active {
+    @apply bg-cyan-500/10 border-l-3 border-[#22d3ee] rounded-r-md;
+  }
+  .bg-grid {
+    background-image: 
+      linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
